@@ -13,8 +13,6 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
-    from sphinx.testing.util import SphinxTestApp
-
 
 @pytest.fixture(scope='module', autouse=True)
 def _setup_module(rootdir: Path) -> Iterator[None]:

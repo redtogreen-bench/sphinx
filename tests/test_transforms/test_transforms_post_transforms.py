@@ -19,8 +19,6 @@ if TYPE_CHECKING:
 
     from _pytest.fixtures import SubRequest
 
-    from sphinx.testing.util import SphinxTestApp
-
 
 @pytest.mark.sphinx('html', testroot='transforms-post_transforms-missing-reference')
 def test_nitpicky_warning(app: SphinxTestApp) -> None:

@@ -202,7 +202,7 @@ def test_format_signatures(app):
             ('(a:list[T]   =[], b=None)', '(a: list[T] = [], b=None)'),  # idem
         ]:
             ns = {}
-            exec(f'def f[T]{params}: pass', ns)  # NoQA: S102
+            exec(f'def f[T]{params}: pass', ns)  # ruff: ignore[exec]
             f = ns['f']
             assert format_sig('function', 'f', f, app=app) == (expect, '')
             assert format_sig('function', 'f', f, app=app, args='(...)') == (
@@ -213,7 +213,7 @@ def test_format_signatures(app):
                 'function', 'f', f, app=app, args='(...)', retann='...'
             ) == ('(...)', '...')
 
-            exec(f'def f[T]{params} -> list[T]: return []', ns)  # NoQA: S102
+            exec(f'def f[T]{params} -> list[T]: return []', ns)  # ruff: ignore[exec]
             f = ns['f']
             assert format_sig('function', 'f', f, app=app) == (expect, 'list[T]')
             assert format_sig('function', 'f', f, app=app, args='(...)') == (
@@ -249,7 +249,7 @@ def test_format_signatures(app):
             pass
 
     class FNew:
-        def __new__(cls, a, b=None):  # NoQA: ARG004
+        def __new__(cls, a, b=None):  # ruff: ignore[unused-static-method-parameter]
             return super().__new__(cls)
 
     class FMeta(metaclass=SomeMeta):
@@ -273,7 +273,7 @@ def test_format_signatures(app):
         'X',
     )
 
-    class ListSubclass(list):  # NoQA: FURB189
+    class ListSubclass(list):  # ruff: ignore[subclass-builtin]
         pass
 
     # only supported if the python implementation decides to document it
@@ -303,7 +303,7 @@ def test_format_signatures(app):
             __init__(a1, a2, kw1=True, kw2=False)
 
             some docstring for __init__.
-            """  # NoQA: D212
+            """  # ruff: ignore[multiline-docstring-summary-on-separate-line]
 
     class G2(F2):
         pass
@@ -322,7 +322,7 @@ def test_format_signatures(app):
         def foo1(self, b, *c):
             pass
 
-        def foo2(b, *c):  # NoQA: N805
+        def foo2(b, *c):  # ruff: ignore[instance-method-receiver-not-named-self]
             pass
 
         def foo3(self, d='\n'):
@@ -459,7 +459,7 @@ def test_get_docstring_lines(app):
     def f():
         """
         Docstring
-        """  # NoQA: D212
+        """  # ruff: ignore[multiline-docstring-summary-on-separate-line]
 
     assert get_docstring_lines('function', f, config=config) == ('Docstring',)
 

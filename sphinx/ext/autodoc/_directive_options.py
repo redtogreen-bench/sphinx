@@ -169,7 +169,7 @@ def merge_members_option(options: dict[str, Any]) -> None:
                     members.append(member)
 
 
-class Options(dict[str, object]):  # NoQA: FURB189
+class Options(dict[str, object]):  # ruff: ignore[subclass-builtin]
     """A dict/attribute hybrid that returns None on nonexisting keys."""
 
     def __repr__(self) -> str:

@@ -1,6 +1,6 @@
-from dummy import *  # NoQA: F403
+from dummy import *  # ruff: ignore[star-import]
 
 
 def test():
     """Dummy function using dummy.*"""
-    dummy_function()  # NoQA: F405
+    dummy_function()  # ruff: ignore[possibly-undefined-name-with-star-import]

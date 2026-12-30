@@ -19,8 +19,6 @@ if TYPE_CHECKING:
     from pathlib import Path
     from unittest.mock import MagicMock
 
-    from sphinx.testing.util import SphinxTestApp
-
 
 def request_session_head(url: str, **kwargs: object) -> mock.Mock:
     response = mock.Mock()

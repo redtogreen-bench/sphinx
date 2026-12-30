@@ -30,12 +30,10 @@ from sphinx.util.typing import AnyTypeAliasType
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Mapping, MutableSet, Sequence, Set
-    from typing import Any, Literal
+    from typing import Any
 
     from sphinx.config import Config
     from sphinx.environment import _CurrentDocument
-    from sphinx.events import EventManager
-    from sphinx.ext.autodoc._directive_options import _AutoDocumenterOptions
     from sphinx.ext.autodoc._property_types import _AutodocObjType, _ItemProperties
     from sphinx.ext.autodoc._sentinels import (
         ALL_T,
@@ -825,7 +823,7 @@ def _should_keep_member(
 
     if is_private:
         if has_attr_doc or has_doc:
-            if private_members is None:  # NoQA: SIM114
+            if private_members is None:  # ruff: ignore[if-with-identical-branches]
                 return False
             elif has_doc and is_filtered_inherited_member:
                 return False

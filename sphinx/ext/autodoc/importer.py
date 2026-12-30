@@ -137,14 +137,14 @@ def import_module(modname: str, try_reload: bool = False) -> Any:
         spec = find_spec(modname)
         if spec is None:
             msg = f'No module named {modname!r}'
-            raise ModuleNotFoundError(msg, name=modname)  # NoQA: TRY301
+            raise ModuleNotFoundError(msg, name=modname)  # ruff: ignore[raise-within-try]
         spec, pyi_path = _find_type_stub_spec(spec, modname)
         if skip_pyi or pyi_path is None:
             module = importlib.import_module(modname)
         else:
             if spec.loader is None:
                 msg = 'missing loader'
-                raise ImportError(msg, name=spec.name)  # NoQA: TRY301
+                raise ImportError(msg, name=spec.name)  # ruff: ignore[raise-within-try]
             sys.modules[modname] = module = module_from_spec(spec)
             spec.loader.exec_module(module)
     except ImportError:
@@ -345,7 +345,7 @@ def _import_object(
         if ismock(im.obj):
             im.obj = undecorate(im.obj)
         return im
-    except ImportError:  # NoQA: TRY203
+    except ImportError:  # ruff: ignore[useless-try-except]
         raise
 
 
@@ -1469,7 +1469,7 @@ def _extract_signatures_from_docstrings(
     stripped_docstrings = [list(l) for l in (docstrings or ())]
     for i, doclines in enumerate(docstrings):
         j = 0
-        for j, line in enumerate(doclines):  # NoQA: B007
+        for j, line in enumerate(doclines):  # ruff: ignore[unused-loop-control-variable]
             if not line:
                 # no lines in docstring, no match
                 break
@@ -1686,7 +1686,7 @@ def _get_signature_object(
         return None
 
     if props.obj_type == 'method':
-        if obj == object.__init__ and parent != object:  # NoQA: E721
+        if obj == object.__init__ and parent != object:  # ruff: ignore[type-comparison]
             # Classes not having own __init__() method are shown as no arguments.
             #
             # Note: The signature of object.__init__() is (self, /, *args, **kwargs).
@@ -1728,7 +1728,7 @@ def _annotate_to_first_argument(
     if len(sig.parameters) == first_arg_idx:
         return None
 
-    def dummy():  # type: ignore[no-untyped-def]  # NoQA: ANN202
+    def dummy():  # type: ignore[no-untyped-def]  # ruff: ignore[missing-return-annotation-for-private-function]
         pass
 
     params = list(sig.parameters.values())

@@ -75,7 +75,7 @@ def test_format_date():
     assert i18n.format_date(format, date=date, language='en') == format
 
     format = '%B %d, %Y, %H:%M:%S %I %p'
-    datet = datetime.datetime(2016, 2, 7, 5, 11, 17, 0)  # NoQA: DTZ001
+    datet = datetime.datetime(2016, 2, 7, 5, 11, 17, 0)  # ruff: ignore[call-datetime-without-tzinfo]
     formatted = i18n.format_date(format, date=datet, language='en')
     assert formatted == 'February 07, 2016, 05:11:17 05 AM'
 
@@ -102,7 +102,7 @@ def test_format_date():
 def test_format_date_timezone() -> None:
     dt = datetime.datetime(2016, 8, 7, 5, 11, 17, 0, tzinfo=datetime.UTC)
     if time.localtime(dt.timestamp()).tm_gmtoff == 0:
-        raise pytest.skip('Local time zone is GMT')  # NoQA: EM101,TRY003
+        raise pytest.skip('Local time zone is GMT')  # ruff: ignore[string-literal-in-exception, raise-exception-with-message]
 
     fmt = '%Y-%m-%d %H:%M:%S'
 

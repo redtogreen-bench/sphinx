@@ -90,7 +90,7 @@ def on_build_finished(app: Sphinx, error: Exception) -> None:
         __('====================== slowest reading durations =======================')
     )
     for docname, d in islice(durations, 5):
-        logger.info(f'{d:.3f} {docname}')  # NoQA: G004
+        logger.info(f'{d:.3f} {docname}')  # ruff: ignore[logging-f-string]
 
 
 def setup(app: Sphinx) -> dict[str, bool | str]:

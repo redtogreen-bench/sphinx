@@ -121,7 +121,7 @@ var Stemmer = function () {
 
 
 # SearchEnglish imported after SearchLanguage is defined due to circular import
-from sphinx.search.en import SearchEnglish  # NoQA: E402
+from sphinx.search.en import SearchEnglish  # ruff: ignore[module-import-not-at-top-of-file]
 
 
 def parse_stop_word(source: str) -> set[str]:

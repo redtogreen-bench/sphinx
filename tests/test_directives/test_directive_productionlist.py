@@ -14,8 +14,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
 
-    from sphinx.testing.util import SphinxTestApp
-
 
 @pytest.mark.sphinx('html', testroot='productionlist')
 def test_productionlist(app: SphinxTestApp) -> None:

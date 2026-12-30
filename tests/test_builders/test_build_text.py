@@ -13,8 +13,6 @@ from sphinx.writers.text import MAXWIDTH, Cell, Table
 if TYPE_CHECKING:
     from typing import Any
 
-    from sphinx.testing.util import SphinxTestApp
-
 
 def with_text_app(*args: Any, **kw: Any) -> pytest.MarkDecorator:
     return pytest.mark.sphinx(*args, buildername='text', testroot='build-text', **kw)

@@ -10,8 +10,6 @@ from sphinx.testing.util import SphinxTestApp
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from sphinx.testing.util import SphinxTestApp
-
 
 def test_warnings(make_app: type[SphinxTestApp], tmp_path: Path) -> None:
     """Test that warnings are emitted for unreferenced footnotes."""

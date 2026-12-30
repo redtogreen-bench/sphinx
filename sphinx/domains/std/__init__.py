@@ -633,7 +633,7 @@ class ProductionList(SphinxDirective):
     def production_group(
         *,
         lines: MutableSequence[str],
-        options: dict[str, Any],  # NoQA: ARG004
+        options: dict[str, Any],  # ruff: ignore[unused-static-method-parameter]
     ) -> str:
         # get production_group
         if not lines or ':' in lines[0]:

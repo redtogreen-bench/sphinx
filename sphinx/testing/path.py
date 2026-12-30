@@ -33,7 +33,7 @@ def getumask() -> int:
 UMASK = getumask()
 
 
-class path(str):  # NoQA: FURB189
+class path(str):  # ruff: ignore[subclass-builtin]
     """Represents a path which behaves like a string."""
 
     __slots__ = ()

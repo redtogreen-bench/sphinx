@@ -8,7 +8,7 @@ import enum
 import functools
 import types
 from inspect import Parameter
-from typing import Callable, List, Optional, Union  # NoQA: UP035
+from typing import Callable, List, Optional, Union  # ruff: ignore[deprecated-import]
 
 import pytest
 
@@ -77,7 +77,7 @@ async def coroutinefunc():
     pass
 
 
-async def asyncgenerator():  # NoQA: RUF029
+async def asyncgenerator():  # ruff: ignore[unused-async]
     yield
 
 
@@ -111,7 +111,7 @@ def test_TypeAliasForwardRef():
     sig_str = stringify_annotation(alias, 'fully-qualified-except-typing')
     assert sig_str == "TypeAliasForwardRef('example')"
 
-    alias = Optional[alias]  # NoQA: UP045
+    alias = Optional[alias]  # ruff: ignore[non-pep604-annotation-optional]
     sig_str = stringify_annotation(alias, 'fully-qualified-except-typing')
     assert sig_str == "TypeAliasForwardRef('example') | None"
 
@@ -700,7 +700,7 @@ def test_getslots() -> None:
         __slots__ = {'attr': 'docstring'}
 
     class Qux:
-        __slots__ = 'attr'  # NoQA: PLC0205
+        __slots__ = 'attr'  # ruff: ignore[single-string-slots]
 
     assert inspect.getslots(Foo) is None
     assert inspect.getslots(Bar) == {'attr': None}
@@ -911,15 +911,15 @@ def test_isproperty() -> None:
 
 def test_isgenericalias() -> None:
     #: A list of int
-    T = List[int]  # NoQA: UP006
-    S = list[Union[str, None]]  # NoQA: UP007
+    T = List[int]  # ruff: ignore[non-pep585-annotation]
+    S = list[Union[str, None]]  # ruff: ignore[non-pep604-annotation-union]
 
     C = Callable[[int], None]  # a generic alias not having a doccomment
 
     assert inspect.isgenericalias(C)
     assert inspect.isgenericalias(Callable)
     assert inspect.isgenericalias(T)
-    assert inspect.isgenericalias(List)  # NoQA: UP006
+    assert inspect.isgenericalias(List)  # ruff: ignore[non-pep585-annotation]
     assert inspect.isgenericalias(S)
     assert not inspect.isgenericalias(list)
     assert not inspect.isgenericalias([])
@@ -965,7 +965,7 @@ def test_getdoc_inherited_decorated_method():
             """
 
     class Bar(Foo):
-        @functools.lru_cache  # NoQA: B019
+        @functools.lru_cache  # ruff: ignore[cached-instance-method]
         def meth(self):
             # inherited and decorated method
             pass

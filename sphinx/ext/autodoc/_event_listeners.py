@@ -15,11 +15,11 @@ if TYPE_CHECKING:
     _AutodocProcessDocstringListener: TypeAlias = Callable[
         [Sphinx, _AutodocObjType, str, Any, dict[str, bool], list[str]], None
     ]
-    _AutodocProcessSignatureListener: TypeAlias = Callable[  # NoQA: PYI047
+    _AutodocProcessSignatureListener: TypeAlias = Callable[  # ruff: ignore[unused-private-type-alias]
         [Sphinx, _AutodocObjType, str, Any, dict[str, bool], str | None, str | None],
         tuple[str | None, str | None] | None,
     ]
-    _AutodocSkipMemberListener: TypeAlias = Callable[  # NoQA: PYI047
+    _AutodocSkipMemberListener: TypeAlias = Callable[  # ruff: ignore[unused-private-type-alias]
         [Sphinx, _AutodocObjType, str, Any, bool, dict[str, bool]], bool
     ]
 

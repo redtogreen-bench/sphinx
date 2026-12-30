@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pathlib
-from typing import TYPE_CHECKING, Tuple, TypeVar, Union  # NoQA: UP035
+from typing import TYPE_CHECKING, Tuple, TypeVar, Union  # ruff: ignore[deprecated-import]
 
 if TYPE_CHECKING:
     from typing import Any
@@ -65,7 +65,7 @@ def tuple_args(x: tuple[int, int | str]) -> tuple[int, int]:
 
 
 class NewAnnotation:
-    def __new__(cls, i: int) -> NewAnnotation:  # NoQA: PYI034
+    def __new__(cls, i: int) -> NewAnnotation:  # ruff: ignore[non-self-return-type]
         pass
 
 

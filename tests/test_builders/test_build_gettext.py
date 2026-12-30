@@ -8,15 +8,11 @@ import subprocess
 from contextlib import chdir
 from pathlib import Path
 from subprocess import CalledProcessError
-from typing import TYPE_CHECKING
 
 import pytest
 
 from sphinx.builders.gettext import Catalog, MsgOrigin
 from sphinx.testing.util import SphinxTestApp
-
-if TYPE_CHECKING:
-    from sphinx.testing.util import SphinxTestApp
 
 _MSGID_PATTERN = re.compile(r'msgid "((?:\n|.)*?)"\nmsgstr', re.MULTILINE)
 

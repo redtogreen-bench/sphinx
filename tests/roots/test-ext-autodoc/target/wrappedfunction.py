@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from functools import lru_cache
-from typing import Generator  # NoQA: TC003,UP035
+from typing import Generator  # ruff: ignore[typing-only-standard-library-import, deprecated-import]
 
 
-@lru_cache(maxsize=None)  # NoQA: UP033
+@lru_cache(maxsize=None)  # ruff: ignore[lru-cache-with-maxsize-none]
 def slow_function(message, timeout):
     """This function is slow."""
     print(message)

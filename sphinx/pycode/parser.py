@@ -215,7 +215,7 @@ class AfterCommentParser(TokenProcessor):
                 tokens += self.fetch_until([OP, ']'])
             elif current == INDENT:
                 tokens += self.fetch_until(DEDENT)
-            elif current == [OP, ';']:  # NoQA: SIM114
+            elif current == [OP, ';']:  # ruff: ignore[if-with-identical-branches]
                 break
             elif current and current.kind not in {OP, NAME, NUMBER, STRING}:
                 break

@@ -47,7 +47,6 @@ if TYPE_CHECKING:
     from sphinx.builders.linkcheck import (
         CheckResult,
     )
-    from sphinx.testing.util import SphinxTestApp
 
 
 class DefaultsHandler(BaseHTTPRequestHandler):

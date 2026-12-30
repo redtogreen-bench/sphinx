@@ -31,12 +31,12 @@ def _private_undoc():
     pass
 
 
-def __special_doc__():  # NoQA: N807
+def __special_doc__():  # ruff: ignore[dunder-function-name]
     """module.__special_doc__.DOCSTRING"""
     pass
 
 
-def __special_undoc__():  # NoQA: N807
+def __special_undoc__():  # ruff: ignore[dunder-function-name]
     pass
 
 
@@ -48,15 +48,15 @@ class SampleClass:
     def _private_undoc(self):
         pass
 
-    def __special_doc__(self):  # NoQA: PLW3201
+    def __special_doc__(self):  # ruff: ignore[bad-dunder-method-name]
         """SampleClass.__special_doc__.DOCSTRING"""
         pass
 
-    def __special_undoc__(self):  # NoQA: PLW3201
+    def __special_undoc__(self):  # ruff: ignore[bad-dunder-method-name]
         pass
 
     @simple_decorator
-    def __decorated_func__(self):  # NoQA: PLW3201
+    def __decorated_func__(self):  # ruff: ignore[bad-dunder-method-name]
         """Doc"""
         pass
 
@@ -69,15 +69,15 @@ class SampleError(Exception):
     def _private_undoc(self):
         pass
 
-    def __special_doc__(self):  # NoQA: PLW3201
+    def __special_doc__(self):  # ruff: ignore[bad-dunder-method-name]
         """SampleError.__special_doc__.DOCSTRING"""
         pass
 
-    def __special_undoc__(self):  # NoQA: PLW3201
+    def __special_undoc__(self):  # ruff: ignore[bad-dunder-method-name]
         pass
 
 
-SampleNamedTuple = namedtuple('SampleNamedTuple', 'user_id block_type def_id')  # NoQA: PYI024
+SampleNamedTuple = namedtuple('SampleNamedTuple', 'user_id block_type def_id')  # ruff: ignore[collections-named-tuple]
 
 
 class TestProcessDocstring:

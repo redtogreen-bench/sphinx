@@ -18,8 +18,6 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from typing import Self
 
-    from sphinx.testing.util import SphinxTestApp
-
 
 # check given command is runnable
 def runnable(command: list[str]) -> bool:
@@ -47,7 +45,7 @@ class EPUBElementTree:
 
     @classmethod
     def fromstring(cls, string: str | bytes) -> Self:
-        tree = ET.fromstring(string)  # NoQA: S314  # using known data in tests
+        tree = ET.fromstring(string)  # ruff: ignore[suspicious-xml-element-tree-usage]  # using known data in tests
         return cls(tree)
 
     def find(self, match: str) -> Self:
@@ -509,7 +507,7 @@ def test_run_epubcheck(app: SphinxTestApp) -> None:
 
     try:
         subprocess.run(
-            ['java', '-jar', epubcheck, app.outdir / 'SphinxTests.epub'],  # NoQA: S607
+            ['java', '-jar', epubcheck, app.outdir / 'SphinxTests.epub'],  # ruff: ignore[start-process-with-partial-path]
             capture_output=True,
             check=True,
         )
